@@ -1,9 +1,12 @@
 using System;
+using PawsAndPerks.Models.Cafe;
 
 namespace PawsAndPerks.Interfaces;
 
 public interface IOrderService
 {
-    void PlaceOrder();
-    void CancelOrder();
+    public void placeOrder();
+    public void cancelOrder();
+    public void editOrder(Order order);
+
 }
