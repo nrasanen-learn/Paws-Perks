@@ -3,4 +3,5 @@ namespace PawsAndPerks.Controllers;
 
 public class OrderController : Controller
 {
+    public IActionResult Index() => View();
 }

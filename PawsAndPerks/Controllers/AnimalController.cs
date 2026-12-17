@@ -3,4 +3,5 @@ namespace PawsAndPerks.Controllers;
 
 public class AnimalController : Controller
 {
+    public IActionResult Index() => View();
 }
