@@ -5,9 +5,9 @@ using PawsAndPerks.Models.Animals;
 // I will migrate these methods into smaller interfaces to comply with the ISP SOLID design principle.
 public interface IAnimalRepository
 {
-    public Task<Animal> getAnimalByIdAsync(int id);
-    public Task<List<Animal>> getAllAnimalsAsync();
-    public Task<Animal> addAnimalAsync(Animal animal);
-    public Task<Animal> updateAnimalAsync(Animal animal);
-    public Task<Animal> deleteAnimalAsync(int id);
+    public Task<Animal> GetAnimalByIdAsync(int id);
+    public Task<List<Animal>> GetAllAnimalsAsync();
+    public Task<Animal> AddAnimalAsync(Animal animal);
+    public Task<Animal> UpdateAnimalAsync(Animal animal);
+    public Task<Animal> DeleteAnimalAsync(int id);
 }

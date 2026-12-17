@@ -5,8 +5,17 @@ namespace PawsAndPerks.Interfaces;
 
 public interface IOrderService
 {
-    public void placeOrder();
-    public void cancelOrder();
-    public void editOrder(Order order);
+    public Task<Order?> GetOrderByIdAsync(int id);
 
+    public Task<List<Order>> GetAllAnimalsAsync();
+
+    public Task<Order> AddAnimalAsync(Order order);
+
+    public Task<Order> UpdateAnimalAsync(Order order);
+
+    public Task<Order> DeleteAnimalAsync(int id);
+
+    public Task<Order> PlaceOrderAsync(Order order);
+
+    public Task<Order> CancelOrderAsync(int id);
 }
