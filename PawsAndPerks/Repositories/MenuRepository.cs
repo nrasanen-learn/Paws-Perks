@@ -6,23 +6,23 @@ public class MenuRepository : IMenuRepository
     // this is a temporary List of menu items I'm using for data untill database is implemented.
     private readonly List<MenuItem> _menuItems = new();
 
-    public async Task<MenuItem> getMenuItemByIdAsync(int id)
+    public async Task<MenuItem?> GetMenuItemByIdAsync(int id)
     {
         return await Task.FromResult(_menuItems.FirstOrDefault(Item => Item.Id == id));
     }
 
-    public async Task<List<MenuItem>> getAllMenuItemsAsync()
+    public async Task<List<MenuItem>> GetAllMenuItemsAsync()
     {
         return await Task.FromResult(_menuItems);
     }
 
-    public async Task<MenuItem> addMenuItemAsync(MenuItem menuItem)
+    public async Task<MenuItem> AddMenuItemAsync(MenuItem menuItem)
     {
         _menuItems.Add(menuItem);
         return await Task.FromResult(menuItem);
     }
 
-    public async Task<MenuItem> updateMenuItemAsync(MenuItem menuItem)
+    public async Task<MenuItem> UpdateMenuItemAsync(MenuItem menuItem)
     {
         var existingItem = _menuItems.FirstOrDefault(Item => Item.Id == menuItem.Id);
 
@@ -37,7 +37,7 @@ public class MenuRepository : IMenuRepository
         return await Task.FromResult(menuItem);
     }
 
-    public async Task<MenuItem> deleteMenuItemAsync(int id)
+    public async Task<MenuItem> DeleteMenuItemAsync(int id)
     {
         var deleteItem = _menuItems.FirstOrDefault(Item => Item.Id == id);
         if (deleteItem == null)

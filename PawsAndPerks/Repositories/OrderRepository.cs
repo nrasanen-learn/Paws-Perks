@@ -6,23 +6,23 @@ public class OrderRepository : IOrderRepository
     // this is a temporary List of menu items I'm using for data untill database is implemented.
     private readonly List<Order> _orders = new();
 
-    public async Task<Order> getOrderByIdAsync(int id)
+    public async Task<Order?> GetOrderByIdAsync(int id)
     {
         return await Task.FromResult(_orders.FirstOrDefault(order => order.Id == id));
     }
 
-    public async Task<List<Order>> getAllOrdersAsync()
+    public async Task<List<Order>> GetAllOrdersAsync()
     {
         return await Task.FromResult(_orders);
     }
 
-    public async Task<Order> addOrderAsync(Order order)
+    public async Task<Order> AddOrderAsync(Order order)
     {
         _orders.Add(order);
         return await Task.FromResult(order);
     }
 
-    public async Task<Order> updateOrderAsync(Order order)
+    public async Task<Order> UpdateOrderAsync(Order order)
     {
         var existingOrder = _orders.FirstOrDefault(o => o.Id == order.Id);
 
@@ -37,7 +37,7 @@ public class OrderRepository : IOrderRepository
         return await Task.FromResult(order);
     }
 
-    public async Task<Order> deleteOrderAsync(int id)
+    public async Task<Order> DeleteOrderAsync(int id)
     {
         var deleteOrder = _orders.FirstOrDefault(order => order.Id == id);
 

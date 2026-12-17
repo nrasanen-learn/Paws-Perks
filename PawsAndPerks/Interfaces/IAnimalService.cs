@@ -14,5 +14,5 @@ public interface IAnimalService
 
     public Task<Animal> DeleteAnimalAsync(int id);
 
-    public Task ScheduleAnimalMeetingAsync(int animalId, DateTime meetingTime);
+    public Task ScheduleAnimalMeetingAsync(int animalId, DateTime meetingTime, string visitorName);
 }

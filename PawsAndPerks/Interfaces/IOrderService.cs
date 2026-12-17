@@ -7,13 +7,13 @@ public interface IOrderService
 {
     public Task<Order?> GetOrderByIdAsync(int id);
 
-    public Task<List<Order>> GetAllAnimalsAsync();
+    public Task<List<Order>> GetAllOrdersAsync();
 
-    public Task<Order> AddAnimalAsync(Order order);
+    public Task<Order> AddOrderAsync(Order order);
 
-    public Task<Order> UpdateAnimalAsync(Order order);
+    public Task<Order> UpdateOrderAsync(Order order);
 
-    public Task<Order> DeleteAnimalAsync(int id);
+    public Task<Order> DeleteOrderAsync(int id);
 
     public Task<Order> PlaceOrderAsync(Order order);
 

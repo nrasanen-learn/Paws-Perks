@@ -6,5 +6,14 @@ public class Order
     public List<OrderItem> Items { get; set; }
     public decimal TotalPrice { get; set; }
     public DateTime OrderDate { get; set; }
-    public enum OrderStatus {Pending, Placed, Preparing, Completed, Cancelled}
+    public OrderStatus Status { get; set; } = OrderStatus.Pending;
+}
+
+public enum OrderStatus 
+{
+    Pending, 
+    Placed, 
+    Preparing, 
+    Completed, 
+    Cancelled
 }
