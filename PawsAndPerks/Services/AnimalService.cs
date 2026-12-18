@@ -59,7 +59,7 @@ public class AnimalService : IAnimalService
         return await _animalRepository.UpdateAnimalAsync(animal);
     }
 
-    Task IAnimalService.ScheduleAnimalMeetingAsync(int animalId, DateTime meetingTime, string visitorName)
+    Task<Animal> IAnimalService.ScheduleAnimalMeetingAsync(int animalId, DateTime meetingTime, string visitorName)
     {
         return ScheduleAnimalMeetingAsync(animalId, meetingTime, visitorName);
     }

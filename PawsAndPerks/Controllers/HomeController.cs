@@ -4,5 +4,21 @@ namespace PawsAndPerks.Controllers;
 
 public class HomeController : Controller
 {
-    public IActionResult Index() => View();
+     // Main landing page
+    public IActionResult Index()
+    {
+        return View();
+    }
+
+    // Information about the cafe
+    public IActionResult About()
+    {
+        return View();
+    }
+
+    // Privacy information
+    public IActionResult Privacy()
+    {
+        return View();
+    }
 }
