@@ -52,6 +52,10 @@
                 <p>@animal.IsAvailable</p>
             </div>
 
+            <a asp-controller="Animal" asp-action="Details" asp-route-id="@animal.Id">
+                View Details
+            </a>
+
             @if (animal is Dog)
             {
                 <a asp-controller="Animal" asp-action="EditDog" asp-route-id="@animal.Id">
