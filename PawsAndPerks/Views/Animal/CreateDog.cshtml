@@ -1,0 +1,70 @@
+﻿@model PawsAndPerks.Models.Animals.Dog
+
+@{
+    ViewData["Title"] = "Add a Dog";
+}
+
+<div class="create-animal-container">
+
+    <h1>Add a Dog</h1>
+    <p>Enter the dog's information below.</p>
+
+    <form asp-controller="Animal" asp-action="CreateDog" method="post">
+
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Age"></label>
+            <input asp-for="Age" type="number" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Breed"></label>
+            <input asp-for="Breed" class="form-control" />
+            <span asp-validation-for="Breed" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description"></label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="ImageUrl">Image URL</label>
+            <input asp-for="ImageUrl" class="form-control" />
+            <span asp-validation-for="ImageUrl" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="LikesOtherDogs">
+                Does this dog like other dogs?
+            </label>
+
+            <select asp-for="LikesOtherDogs" class="form-control">
+                <option value="">Select an answer</option>
+                <option value="true">Yes</option>
+                <option value="false">No</option>
+            </select>
+
+            <span asp-validation-for="LikesOtherDogs" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Add Dog
+        </button>
+
+        <a asp-controller="Animal" asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+</div>
+```

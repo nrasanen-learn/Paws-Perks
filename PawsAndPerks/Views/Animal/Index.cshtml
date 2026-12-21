@@ -1,9 +1,77 @@
-@{ Layout = null; }
+@using PawsAndPerks.Models.Animals
+
+@model List<PawsAndPerks.Models.Animals.Animal>
+
+@{
+    Layout = null;
+}
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Animals | Paws &amp; Perks</title><link rel="stylesheet" href="/css/animal.css" /></head>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Animals | Paws &amp; Perks</title>
+    <link rel="stylesheet" href="/css/animal.css" />
+</head>
+
 <body>
-<header class="site-header"><nav class="nav" aria-label="Main navigation"><a class="brand" href="/">Paws &amp; Perks</a><div class="nav-links"><a href="/Menu">Menu</a><a href="/Animal">Animals</a><a href="/Order">Orders</a><a href="/Inventory">Inventory</a></div></nav></header>
-<main class="page"><header class="page-header"><div><h1>Animals</h1><p class="subtitle">Meet pets from local shelters.</p></div></header><section class="card-grid"><article class="card"><h2>Maple</h2><p class="muted">Cat - Adult</p></article><article class="card"><h2>Scout</h2><p class="muted">Dog - Young</p></article></section></main>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="/">Paws &amp; Perks</a>
+            <div class="nav-links">
+                <a href="/Menu">Menu</a>
+                <a href="/Animal">Animals</a>
+                <a href="/Order">Orders</a>
+                <a href="/Inventory">Inventory</a>
+            </div>
+        </nav>
+    </header>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <h1>Animals</h1>
+                <p class="subtitle">Meet pets from local shelters.</p>
+                <a asp-controller="Animal" asp-action="CreateDog">Add Dog</a>
+                <a asp-controller="Animal" asp-action="CreateCat">Add Cat</a>
+            </div>
+        </header>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="success-message">
+                @TempData["SuccessMessage"]
+            </div>
+        }
+        @foreach (var animal in Model)
+        {
+            <div>
+                <h2>@animal.Name</h2>
+                <p>@animal.Age</p>
+                <p>@animal.Breed</p>
+                <p>@animal.Description</p>
+                <p>@animal.IsAvailable</p>
+            </div>
+
+            @if (animal is Dog)
+            {
+                <a asp-controller="Animal" asp-action="EditDog" asp-route-id="@animal.Id">
+                    Edit Dog
+                </a>
+            }
+            else if (animal is Cat)
+            {
+                <a asp-controller="Animal" asp-action="EditCat" asp-route-id="@animal.Id">
+                    Edit Cat
+                </a>
+            }
+
+            <form asp-controller="Animal" asp-action="Delete" asp-route-id="@animal.Id" method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this animal?');">
+
+                <button type="submit">Delete</button>
+            </form>
+        }
+    </main>
 </body>
+
 </html>

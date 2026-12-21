@@ -6,7 +6,7 @@ namespace PawsAndPerks.Controllers;
 
 public class AnimalController : Controller
 {
-     private readonly IAnimalService _animalService;
+    private readonly IAnimalService _animalService;
 
     public AnimalController(IAnimalService animalService)
     {
@@ -29,44 +29,100 @@ public class AnimalController : Controller
         return View(animal);
     }
 
-    // Display create form
-    public IActionResult Create()
+    // Display Dog form
+    [HttpGet]
+    public IActionResult CreateDog()
     {
-        return View();
+        return View("CreateDog");
     }
 
-    // Process create form
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Animal animal)
+    public async Task<IActionResult> CreateDog(Dog dog)
     {
         if (!ModelState.IsValid)
-            return View(animal);
+            return View("CreateDog", dog);
 
-        await _animalService.AddAnimalAsync(animal);
+        await _animalService.AddAnimalAsync(dog);
+
+        TempData["SuccessMessage"] = $"{dog.Name} was successfully added!";
+
         return RedirectToAction(nameof(Index));
     }
 
-    // Display edit form
-    public async Task<IActionResult> Edit(int id)
+    // Display Cat form
+    [HttpGet]
+    public IActionResult CreateCat()
+    {
+        return View("CreateCat");
+    }
+
+    // Process Cat form
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateCat(Cat cat)
+    {
+        if (!ModelState.IsValid)
+            return View("CreateCat", cat);
+
+        await _animalService.AddAnimalAsync(cat);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // Display Dog edit form
+    [HttpGet]
+    public async Task<IActionResult> EditDog(int id)
     {
         var animal = await _animalService.GetAnimalByIdAsync(id);
 
         if (animal == null)
             return NotFound();
 
-        return View(animal);
+        if (animal is not Dog dog)
+            return BadRequest();
+
+        return View(dog);
     }
 
-    // Process edit form
+    // Process Dog edit form
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(Animal animal)
+    public async Task<IActionResult> EditDog(Dog dog)
     {
         if (!ModelState.IsValid)
-            return View(animal);
+            return View(dog);
 
-        await _animalService.UpdateAnimalAsync(animal);
+        await _animalService.UpdateAnimalAsync(dog);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    // Display Dog edit form
+    [HttpGet]
+    public async Task<IActionResult> EditCat(int id)
+    {
+        var animal = await _animalService.GetAnimalByIdAsync(id);
+
+        if (animal == null)
+            return NotFound();
+
+        if (animal is not Cat cat)
+            return BadRequest();
+
+        return View(cat);
+    }
+
+    // Process Dog edit form
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditCat(Cat cat)
+    {
+        if (!ModelState.IsValid)
+            return View(cat);
+
+        await _animalService.UpdateAnimalAsync(cat);
+
         return RedirectToAction(nameof(Index));
     }
 
