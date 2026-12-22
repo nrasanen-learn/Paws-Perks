@@ -1,43 +1,66 @@
-@{ Layout = null; }
+@using PawsAndPerks.Models.Cafe
+@model List<MenuItem>
+
+@{
+    Layout = null;
+}
+
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Menu | Paws &amp; Perks</title><link rel="stylesheet" href="/css/menu.css" />
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu | Paws &amp; Perks</title>
+    <link rel="stylesheet" href="/css/menu.css" />
 </head>
+
 <body>
-<header class="site-header">
-    <nav class="nav" aria-label="Main navigation">
-        <a class="brand" href="/">Paws &amp; Perks</a>
-        <div class="nav-links">
-            <a href="/Menu">Menu</a><a href="/Animal">Animals</a>
-            <a href="/Order">Orders</a>
-            <a href="/Inventory">Inventory</a>
-        </div>
-    </nav>
-</header>
-<main class="page">
-    <header class="page-header">
-        <div>
-            <h1>Menu</h1>
-            <p class="subtitle">Smoothies</p>
-        </div>
+    <header class="site-header">
+        <nav class="nav" aria-label="Main navigation">
+            <a class="brand" href="/">Paws &amp; Perks</a>
+            <div class="nav-links">
+                <a href="/Menu">Menu</a><a href="/Animal">Animals</a>
+                <a href="/Order">Orders</a>
+                <a href="/Inventory">Inventory</a>
+            </div>
+        </nav>
     </header>
-    <section class="card-grid">
-        <article class="card">
-            <h2>Chocolate Banana Twist</h2>
-            <p class="muted">Chocolate, Bananas, Milk, Peanut Butter</p>
-            <strong>$5.00</strong>
-        </article>
-        <article class="card">
-            <h2>Classic Strawberry Banana Smoothie</h2>
-            <p class="muted">Strawberries, Bananas, Strawberry Lemonade, Milk, Vanilla</p>
-            <strong>$5.50</strong>
-        </article>
-        <article class="card">
-            <h2>Very Berry</h2>
-            <p class="muted">Blueberries, Strawberries, Bananas, Rasberries, Milk</p>
-            <strong>$5.25</strong>
-        </article>
-    </section></main>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <h1>Menu</h1>
+                <p class="subtitle">Smoothies</p>
+                <a asp-controller="Menu" asp-action="CreateFoodItem">Add Dish</a>
+                <a asp-controller="Menu" asp-action="CreateBeverage">Add Drink</a>
+            </div>
+        </header>
+        <section class="card-grid">
+            @foreach (var menuItem in Model)
+            {
+                <div>
+                    <h2>@menuItem.Name</h2>
+                    <p>@menuItem.Price</p>
+                    <p>@menuItem.Ingredients</p>
+                    <p>@menuItem.Calories</p>
+                </div>
+
+                @if (menuItem is FoodItem)
+                {
+                    <a asp-controller="Menu" asp-action="EditFoodItem" asp-route-id="@menuItem.Id">
+                        Edit Food Item
+                    </a>
+                }
+
+                @if (menuItem is Beverage)
+                {
+                    <a asp-controller="Menu" asp-action="EditBeverage" asp-route-id="@menuItem.Id">
+                        Edit Beverage
+                    </a>
+                }
+            }
+        </section>
+    </main>
 </body>
+
 </html>

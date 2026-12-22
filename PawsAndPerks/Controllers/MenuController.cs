@@ -32,44 +32,91 @@ public class MenuController : Controller
         return View(menuItem);
     }
 
-    // Display create form
-    public IActionResult Create()
+    [HttpGet]
+    public IActionResult CreateFoodItem()
     {
         return View();
     }
 
-    // Process create form
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(MenuItem menuItem)
+    public async Task<IActionResult> CreateFoodItem(FoodItem foodItem)
     {
         if (!ModelState.IsValid)
-            return View(menuItem);
+            return View(foodItem);
 
-        await _menuService.AddMenuItemAsync(menuItem);
+        await _menuService.AddMenuItemAsync(foodItem);
+
         return RedirectToAction(nameof(Index));
     }
 
-    // Display edit form
-    public async Task<IActionResult> Edit(int id)
+    [HttpGet]
+    public IActionResult CreateBeverage()
+    {
+        return View();
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CreateBeverage(Beverage beverage)
+    {
+        if (!ModelState.IsValid)
+            return View(beverage);
+
+        await _menuService.AddMenuItemAsync(beverage);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditFoodItem(int id)
     {
         var menuItem = await _menuService.GetMenuItemByIdAsync(id);
 
         if (menuItem == null)
             return NotFound();
 
-        return View(menuItem);
+        if (menuItem is not FoodItem foodItem)
+            return BadRequest();
+
+        return View(foodItem);
     }
 
-    // Process edit form
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(MenuItem menuItem)
+    public async Task<IActionResult> EditFoodItem(FoodItem foodItem)
     {
         if (!ModelState.IsValid)
-            return View(menuItem);
+            return View(foodItem);
 
-        await _menuService.UpdateMenuItemAsync(menuItem);
+        await _menuService.UpdateMenuItemAsync(foodItem);
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditBeverage(int id)
+    {
+        var menuItem = await _menuService.GetMenuItemByIdAsync(id);
+
+        if (menuItem == null)
+            return NotFound();
+
+        if (menuItem is not FoodItem foodItem)
+            return BadRequest();
+
+        return View(foodItem);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditBeverage(Beverage beverage)
+    {
+        if (!ModelState.IsValid)
+            return View(beverage);
+
+        await _menuService.UpdateMenuItemAsync(beverage);
+
         return RedirectToAction(nameof(Index));
     }
 
@@ -80,5 +127,5 @@ public class MenuController : Controller
     {
         await _menuService.DeleteMenuItemAsync(id);
         return RedirectToAction(nameof(Index));
-    }  
+    }
 }

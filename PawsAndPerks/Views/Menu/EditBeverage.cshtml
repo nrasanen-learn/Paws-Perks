@@ -1,0 +1,109 @@
+@model PawsAndPerks.Models.Cafe.Beverage
+
+@{
+    ViewData["Title"] = "Edit Beverage";
+}
+
+<h1>Edit Food Item</h1>
+
+<form asp-controller="Menu" asp-action="EditBeverage" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Name"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price"></label>
+        <input asp-for="Price" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description"></label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Ingredients"></label>
+        <textarea asp-for="Ingredients" class="form-control"></textarea>
+        <span asp-validation-for="Ingredients" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Allergens"></label>
+        <textarea asp-for="Allergens" class="form-control"></textarea>
+        <span asp-validation-for="Allergens" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Calories"></label>
+        <input asp-for="Calories" type="number" class="form-control" />
+        <span asp-validation-for="Calories" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Size">Size</label>
+        <input asp-for="Size" type="string" class="form-control" />
+        <span asp-validation-for="Size" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="IsHot">
+            What temperature is the drink??
+        </label>
+
+        <select asp-for="IsHot" class="form-control">
+            <option value="">Select an answer</option>
+            <option value="true">Hot</option>
+            <option value="false">Cold</option>
+        </select>
+
+        <span asp-validation-for="IsHot" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="HasCaffine">
+            Does this drink contain caffine??
+        </label>
+
+        <select asp-for="HasCaffine" class="form-control">
+            <option value="">Select an answer</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+
+        <span asp-validation-for="HasCaffine" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ContainsLactose">
+            Does this drink have lactose in it?
+        </label>
+
+        <select asp-for="ContainsLactose" class="form-control">
+            <option value="">Select an answer</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+
+        <span asp-validation-for="ContainsLactose" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ImageUrl">Image URL</label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <button type="submit">Save Changes</button>
+
+    <a asp-controller="Menu" asp-action="Index">Cancel</a>
+
+</form>
