@@ -102,10 +102,10 @@ public class MenuController : Controller
         if (menuItem == null)
             return NotFound();
 
-        if (menuItem is not FoodItem foodItem)
+        if (menuItem is not Beverage beverage)
             return BadRequest();
 
-        return View(foodItem);
+        return View(beverage);
     }
 
     [HttpPost]

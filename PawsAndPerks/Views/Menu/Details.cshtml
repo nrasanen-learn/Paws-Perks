@@ -1,0 +1,43 @@
+@using PawsAndPerks.Models.Cafe
+@model PawsAndPerks.Models.Cafe.MenuItem
+
+@{
+    ViewData["Title"] = "Menu Details";
+}
+
+<h1>@Model.Name</h1>
+
+<div>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Calories:</strong> @Model.Calories</p>
+    <h3>Ingredients:</h3>
+    <ul>
+        @foreach (var ingredient in Model.Ingredients)
+        {
+            <li>@ingredient</li>
+        }
+    </ul>
+    <h3>Allergens:</h3>
+    <ul>
+        @foreach (var allergen in Model.Allergens)
+        {
+            <li>@allergen</li>
+        }
+    </ul>
+    <p><strong>Price:</strong> @Model.Price</p>
+
+    @if (Model is FoodItem foodItem)
+    {
+        <p><strong>Vegetarian:</strong> @(foodItem.IsVegetarian ? "Yes" : "No")</p>
+        <p><strong>Vegan:</strong> @(foodItem.IsVegan ? "Yes" : "No")</p>
+    }
+
+    @if (Model is Beverage beverage)
+    {
+        <p><strong>Has Caffine:</strong> @(beverage.HasCaffine ? "Yes" : "No")</p>
+        <p><strong>Contains Lactose:</strong> @(beverage.ContainsLactose ? "Yes" : "No")</p>
+        <p><strong>Temperature:</strong> @(beverage.IsHot ? "Hot" : "Cold" )</p>
+    }
+</div>
+
+<a asp-controller="Menu" asp-action="Index">Back to Menu</a>

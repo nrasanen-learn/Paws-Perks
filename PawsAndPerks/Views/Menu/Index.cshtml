@@ -58,6 +58,12 @@
                         Edit Beverage
                     </a>
                 }
+
+                <form asp-controller="Menu" asp-action="Delete" asp-route-id="@menuItem.Id" method="post"
+                      onsubmit="return confirm('Are you sure you want to delete this menu item?');">
+
+                    <button type="submit">Delete</button>
+                </form>
             }
         </section>
     </main>
