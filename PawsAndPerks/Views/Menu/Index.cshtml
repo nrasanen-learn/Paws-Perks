@@ -59,6 +59,10 @@
                     </a>
                 }
 
+                <a asp-controller="Menu" asp-action="Details" asp-route-id="@menuItem.Id">
+                    View Details
+                </a>
+
                 <form asp-controller="Menu" asp-action="Delete" asp-route-id="@menuItem.Id" method="post"
                       onsubmit="return confirm('Are you sure you want to delete this menu item?');">
 
