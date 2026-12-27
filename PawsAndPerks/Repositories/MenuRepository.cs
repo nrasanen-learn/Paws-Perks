@@ -1,10 +1,12 @@
 namespace PawsAndPerks.Repositories;
+
 using PawsAndPerks.Interfaces;
 using PawsAndPerks.Models.Cafe;
 public class MenuRepository : IMenuRepository
 {
     // this is a temporary List of menu items I'm using for data untill database is implemented.
     private readonly List<MenuItem> _menuItems = new();
+    private int _nextId = 1;
 
     public async Task<MenuItem?> GetMenuItemByIdAsync(int id)
     {
@@ -16,10 +18,13 @@ public class MenuRepository : IMenuRepository
         return await Task.FromResult(_menuItems);
     }
 
-    public async Task<MenuItem> AddMenuItemAsync(MenuItem menuItem)
+    public Task<MenuItem> AddMenuItemAsync(MenuItem menuItem)
     {
+        menuItem.Id = _nextId++;
+
         _menuItems.Add(menuItem);
-        return await Task.FromResult(menuItem);
+
+        return Task.FromResult(menuItem);
     }
 
     public async Task<MenuItem> UpdateMenuItemAsync(MenuItem menuItem)

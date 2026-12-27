@@ -1,16 +1,19 @@
 using Microsoft.AspNetCore.Mvc;
 using PawsAndPerks.Interfaces;
 using PawsAndPerks.Models.Cafe;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace PawsAndPerks.Controllers;
 
 public class OrderController : Controller
 {
     private readonly IOrderService _orderService;
+    private readonly IMenuService _menuService;
 
-    public OrderController(IOrderService orderService)
+    public OrderController(IOrderService orderService, IMenuService menuService)
     {
         _orderService = orderService;
+        _menuService = menuService;
     }
 
     public async Task<IActionResult> Index()
@@ -33,24 +36,49 @@ public class OrderController : Controller
     }
 
     // Display create form
-    public IActionResult Create()
+    [HttpGet]
+    public async Task<IActionResult> CreateOrder()
     {
-        return View();
+        await LoadMenuItems();
+        return View("CreateOrder");
     }
 
     // Process create form
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(Order order)
+    public async Task<IActionResult> CreateOrder(OrderFormViewModel model)
     {
         if (!ModelState.IsValid)
-            return View(order);
+        {
+            await LoadMenuItems();
+            return View("CreateOrder", model);
+        }
+
+        var menuItem = await _menuService.GetMenuItemByIdAsync(model.MenuItemId);
+
+        if (menuItem == null)
+            return NotFound();
+
+        var order = new Order
+        {
+            OrderDate = DateTime.Now,
+            Items = new List<OrderItem>
+        {
+            new OrderItem
+            {
+                MenuItem = menuItem,
+                Quantity = model.Quantity,
+                UnitPrice = menuItem.Price
+            }
+        }
+        };
 
         await _orderService.AddOrderAsync(order);
+
         return RedirectToAction(nameof(Index));
     }
 
-    // Display edit form
+    [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
         var order = await _orderService.GetOrderByIdAsync(id);
@@ -58,18 +86,59 @@ public class OrderController : Controller
         if (order == null)
             return NotFound();
 
-        return View(order);
+        // Get the existing order item
+        var orderItem = order.Items.FirstOrDefault();
+
+        if (orderItem == null)
+            return NotFound();
+
+        // Convert the order into a form view model
+        var model = new OrderFormViewModel
+        {
+            OrderId = order.Id,
+            MenuItemId = orderItem.MenuItem.Id,
+            Quantity = orderItem.Quantity
+        };
+
+        await LoadMenuItems();
+
+        return View("EditOrder", model);
     }
 
-    // Process edit form
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(Order order)
+    public async Task<IActionResult> Edit(OrderFormViewModel model)
     {
         if (!ModelState.IsValid)
-            return View(order);
+        {
+            await LoadMenuItems();
+            return View("EditOrder", model);
+        }
+
+        // Find the existing order
+        var order = await _orderService.GetOrderByIdAsync(model.OrderId);
+
+        if (order == null)
+            return NotFound();
+
+        // Find the selected menu item
+        var menuItem = await _menuService.GetMenuItemByIdAsync(model.MenuItemId);
+
+        if (menuItem == null)
+            return NotFound();
+
+        // Update the existing order item
+        var orderItem = order.Items.FirstOrDefault();
+
+        if (orderItem == null)
+            return NotFound();
+
+        orderItem.MenuItem = menuItem;
+        orderItem.Quantity = model.Quantity;
+        orderItem.UnitPrice = menuItem.Price;
 
         await _orderService.UpdateOrderAsync(order);
+
         return RedirectToAction(nameof(Index));
     }
 
@@ -88,7 +157,7 @@ public class OrderController : Controller
     public async Task<IActionResult> Place(Order order)
     {
         if (!ModelState.IsValid)
-            return View("Create", order);
+            return View("CreateOrder", order);
 
         await _orderService.PlaceOrderAsync(order);
 
@@ -108,5 +177,23 @@ public class OrderController : Controller
         await _orderService.CancelOrderAsync(id);
 
         return RedirectToAction(nameof(Details), new { id });
+    }
+
+    private async Task LoadMenuItems()
+    {
+        var menuItems = await _menuService.GetAllMenuItemsAsync();
+
+        Console.WriteLine($"Number of menu items: {menuItems.Count}");
+
+        foreach (var item in menuItems)
+        {
+            Console.WriteLine($"ID: {item.Id}, Name: {item.Name}");
+        }
+
+        ViewBag.MenuItems = new SelectList(
+            menuItems,
+            "Id",
+            "Name"
+        );
     }
 }
