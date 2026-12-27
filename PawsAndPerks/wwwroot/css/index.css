@@ -1,1 +1,40 @@
 @import url("/css/site.css");
+
+.page-header {
+    min-height: 220px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background:
+        linear-gradient(135deg, rgba(255, 250, 243, 0.96), rgba(255, 255, 255, 0.92)),
+        var(--cream);
+    padding: 36px;
+}
+
+.card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+}
+
+.card a {
+    margin-top: auto;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .page-header,
+    .card-grid {
+        align-items: stretch;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,1 +1,197 @@
 @import url("/css/site.css");
+
+body > main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+body > main > h2 {
+    margin: 0 0 20px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+body > main > a {
+    margin-bottom: 20px;
+    background: var(--accent);
+    color: var(--white);
+}
+
+.order-card {
+    overflow: hidden;
+}
+
+.order-card table {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.order-actions {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+.order-actions a,
+.order-actions button {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Standalone create/edit order pages */
+body {
+    min-height: 100vh;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body > h1 {
+    max-width: 680px;
+    margin: 48px auto 20px;
+    padding: 0 24px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+body > form {
+    max-width: 680px;
+    margin: 0 auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 24px;
+}
+
+body > form > h2 {
+    margin: 0 0 18px;
+}
+
+body > form > div:not(.text-danger) {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 16px;
+}
+
+body > form label {
+    font-weight: 700;
+}
+
+body > form select,
+body > form input {
+    width: 100%;
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    padding: 10px 12px;
+    font: inherit;
+}
+
+body > form button,
+body > form a {
+    min-height: 42px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    margin-right: 8px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body > form button {
+    border: 0;
+    background: var(--accent);
+    color: var(--white);
+    cursor: pointer;
+}
+
+body > form a {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+}
+
+body > h1 + p,
+body > h1 + p + p,
+body > h1 + p + p + p {
+    max-width: 680px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+    padding: 14px 24px;
+}
+
+body > h1 + p {
+    border-top: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+    padding-top: 22px;
+}
+
+body > h1 + p + p + p {
+    border-radius: 0 0 12px 12px;
+}
+
+body > h1 + p + p + p + h2 {
+    max-width: 680px;
+    margin: 26px auto 12px;
+}
+
+body > h1 + p + p + p + h2 ~ div {
+    max-width: 680px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+    padding: 8px 24px;
+}
+
+body > h1 + p + p + p + h2 ~ div:first-of-type {
+    border-top: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+    padding-top: 16px;
+}
+
+body > h1 + p + p + p + h2 ~ h3,
+body > h1 + p + p + p + h2 ~ a {
+    max-width: 680px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body > h1 + p + p + p + h2 ~ h3 {
+    border-radius: 0 0 12px 12px;
+    background: var(--white);
+    padding: 16px 24px;
+}
+
+body > h1 + p + p + p + h2 ~ a {
+    width: fit-content;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--white);
+    padding: 10px 16px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-danger {
+    color: #9a3d32;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+    body > h1,
+    body > form {
+        margin-left: 16px;
+        margin-right: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}

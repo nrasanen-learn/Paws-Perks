@@ -185,6 +185,8 @@ tbody tr:last-child td {
 
 .form-actions {
     display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 20px;
 }
@@ -229,6 +231,335 @@ tbody tr:last-child td {
 .status.warning {
     background: #fff0c7;
     color: #815900;
+}
+
+.item-card {
+    display: flex;
+    min-height: 220px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-actions,
+.order-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.text-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.link-button {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.danger {
+    color: #9a3d32;
+}
+
+.success-message {
+    margin-bottom: 16px;
+    border: 1px solid #cfe6d2;
+    border-radius: 8px;
+    background: #edf7ef;
+    color: #2e6935;
+    padding: 12px 14px;
+}
+
+.create-animal-container,
+.edit-animal-container,
+.form-panel {
+    max-width: 680px;
+}
+
+body > .page > form,
+body > .page > h1 + form,
+.page > form {
+    max-width: 680px;
+    display: grid;
+    gap: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 24px;
+}
+
+.order-actions a,
+.order-actions .link-button {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.order-actions form {
+    display: inline;
+}
+
+.order-actions button {
+    border: 0;
+    background: transparent;
+    color: #9a3d32;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.create-animal-container form,
+.edit-animal-container form,
+.form-panel form {
+    display: grid;
+    gap: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 24px;
+}
+
+.create-animal-container h1,
+.edit-animal-container h1 {
+    margin-bottom: 8px;
+}
+
+.create-animal-container > p,
+.edit-animal-container > p {
+    color: var(--muted);
+    margin-top: 0;
+}
+
+.btn,
+button.primary-button,
+.form-actions button,
+form button[type="submit"] {
+    cursor: pointer;
+}
+
+.btn.btn-primary,
+.btn.btn-secondary,
+form > button[type="submit"],
+.form-panel button,
+.form-panel a {
+    min-height: 42px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn.btn-primary,
+.form-panel button,
+form > button[type="submit"] {
+    border: 0;
+    background: var(--accent);
+    color: var(--white);
+}
+
+.btn.btn-secondary,
+.form-panel a {
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+}
+
+.text-danger {
+    color: #9a3d32;
+    font-size: 0.85rem;
+}
+
+.panel.details-panel,
+.panel.empty-state {
+    padding: 24px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.order-card {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 24px;
+}
+
+.order-card h3,
+.order-card h4 {
+    margin-top: 0;
+}
+
+/* Style the original card markup used by the Animal and Menu index pages. */
+.card-grid > div {
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 20px;
+}
+
+.card-grid > div h2 {
+    margin-top: 0;
+}
+
+.card-grid > a {
+    display: inline-flex;
+    margin: 0 14px 18px 0;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.card-grid > a:hover {
+    text-decoration: underline;
+}
+
+.card-grid > form {
+    display: inline-block;
+    margin: 0 14px 18px 0;
+}
+
+.card-grid > form button,
+form button.link-button,
+.order-actions button {
+    border: 0;
+    background: transparent;
+    color: #9a3d32;
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body > main:not(.page),
+.page > h1,
+.page > div,
+.page > section,
+.page > form {
+    max-width: 1100px;
+}
+
+body > main:not(.page) {
+    margin: 0 auto;
+    padding: 48px 24px;
+}
+
+body > main:not(.page) > h2,
+body > main:not(.page) > h1 {
+    margin-top: 0;
+}
+
+body > main:not(.page) > a,
+.page > a {
+    min-height: 42px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 8px 12px 0;
+    border: 1px solid var(--line);
+    background: var(--white);
+    padding: 10px 16px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.order-card {
+    margin-bottom: 16px;
+}
+
+.order-card table {
+    margin-bottom: 16px;
+}
+
+.order-actions a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.order-actions form {
+    display: inline;
+}
+
+/* Detail pages: keep data easy to scan and avoid full-width text blocks. */
+main > h1 {
+    margin: 0 0 24px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+main > h1 + div {
+    max-width: 760px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 24px;
+}
+
+main > h1 + div > p {
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+main > h1 + div > p:last-of-type {
+    border-bottom: 0;
+}
+
+main > h1 + div > h3 {
+    margin: 20px 0 8px;
+}
+
+main > h1 + div > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+main > h1 + div > ul li {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+    padding: 7px 10px;
+}
+
+main > h1 + div + a {
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 18px;
+    background: var(--white);
+    padding: 10px 16px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
 }
 
 @media (max-width: 700px) {

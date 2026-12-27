@@ -40,9 +40,24 @@
             {
                 <div>
                     <h2>@menuItem.Name</h2>
-                    <p>@menuItem.Price</p>
-                    <p>@menuItem.Ingredients</p>
-                    <p>@menuItem.Calories</p>
+                    <p><strong>Price:</strong> @menuItem.Price.ToString("C")</p>
+                    <p>
+                        <strong>Ingredients:</strong>
+                        @if (menuItem.Ingredients != null && menuItem.Ingredients.Any())
+                        {
+                            <span class="ingredient-list">
+                                @foreach (var ingredient in menuItem.Ingredients)
+                                {
+                                    <span>@ingredient</span>
+                                }
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="muted">None listed</span>
+                        }
+                    </p>
+                    <p><strong>Calories:</strong> @menuItem.Calories cal</p>
                 </div>
 
                 @if (menuItem is FoodItem)

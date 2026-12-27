@@ -1,1 +1,146 @@
 @import url("/css/site.css");
+
+.card-grid {
+    display: block;
+}
+
+.page-header a {
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 8px 0 0;
+    background: var(--accent);
+    padding: 10px 16px;
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.page-header a + a {
+    background: var(--white);
+    color: var(--ink);
+}
+
+.card-grid > div {
+    min-height: 170px;
+}
+
+.card-grid > div p:last-child {
+    color: var(--muted);
+}
+
+/* Menu index cards */
+.card-grid {
+    display: block;
+}
+
+.card-grid > div {
+    max-width: 760px;
+    min-height: 0;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px 12px 0 0;
+    background: var(--white);
+    padding: 20px 24px 12px;
+}
+
+.card-grid > div h2 {
+    margin: 0 0 14px;
+    font-size: 1.35rem;
+}
+
+.card-grid > div p {
+    margin: 0;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.card-grid > div p:nth-child(2)::before {
+    content: none;
+}
+
+.card-grid > div p:nth-child(2)::after {
+    content: none;
+}
+
+.card-grid > div p:nth-child(3) {
+    display: block;
+    color: var(--ink);
+    font-size: 0.95rem;
+}
+
+.card-grid > div p:nth-child(3)::before {
+    content: none;
+}
+
+.card-grid > div p:nth-child(4) {
+    border-bottom: 0;
+}
+
+.card-grid > div p:nth-child(4)::before {
+    content: none;
+}
+
+.card-grid > div p:nth-child(4)::after {
+    content: none;
+}
+
+.ingredient-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 8px;
+}
+
+.ingredient-list > span {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--cream);
+    padding: 5px 9px;
+    color: var(--ink);
+    font-size: 0.85rem;
+}
+
+.card-grid > a,
+.card-grid > form {
+    max-width: 760px;
+}
+
+.card-grid > a {
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 0 20px;
+    background: var(--white);
+    padding: 8px 12px;
+    color: var(--accent);
+}
+
+.card-grid > a:nth-of-type(1) {
+    border-radius: 0 0 0 12px;
+}
+
+.card-grid > form {
+    display: inline-block;
+    margin: 0 0 20px;
+}
+
+.card-grid > form button {
+    min-height: 38px;
+    border: 1px solid #e8c8c2;
+    border-left: 0;
+    border-radius: 0 0 12px 0;
+    background: #fffaf8;
+    padding: 8px 12px;
+    color: #9a3d32;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}

@@ -1,1 +1,119 @@
 @import url("/css/site.css");
+
+.card-grid {
+    display: block;
+}
+
+.page-header a {
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 8px 0 0;
+    background: var(--accent);
+    padding: 10px 16px;
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.page-header a + a {
+    background: var(--white);
+    color: var(--ink);
+}
+
+.card-grid > div {
+    min-height: 190px;
+}
+
+.card-grid > div p {
+    margin: 6px 0;
+}
+
+.card-grid > a {
+    border-radius: 6px;
+}
+
+/* Animal index: give each existing animal record a clean, compact card. */
+.page > div:not(.success-message) {
+    max-width: 760px;
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    padding: 20px 24px 12px;
+}
+
+.page > div:not(.success-message) h2 {
+    margin: 0 0 14px;
+    font-size: 1.35rem;
+}
+
+.page > div:not(.success-message) p {
+    margin: 0;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.page > div:not(.success-message) p:nth-child(2)::before {
+    content: "Age: ";
+    font-weight: 700;
+}
+
+.page > div:not(.success-message) p:nth-child(3)::before {
+    content: "Breed: ";
+    font-weight: 700;
+}
+
+.page > div:not(.success-message) p:nth-child(4)::before {
+    content: "Description: ";
+    font-weight: 700;
+}
+
+.page > div:not(.success-message) p:nth-child(5)::before {
+    content: "Available: ";
+    font-weight: 700;
+}
+
+.page > div:not(.success-message) p:nth-last-child(1) {
+    border-bottom: 0;
+}
+
+.page > div:not(.success-message) + a,
+.page > div:not(.success-message) ~ a {
+    min-height: 38px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 8px 22px 0;
+    background: var(--white);
+    padding: 8px 12px;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.page > form {
+    max-width: 760px;
+    display: inline-block;
+    margin: 10px 0 22px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+}
+
+.page > form button {
+    min-height: 38px;
+    border: 1px solid #e8c8c2;
+    border-radius: 8px;
+    background: #fffaf8;
+    padding: 8px 12px;
+    color: #9a3d32;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
