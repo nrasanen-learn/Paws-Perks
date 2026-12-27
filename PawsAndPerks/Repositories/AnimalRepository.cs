@@ -5,8 +5,33 @@ namespace PawsAndPerks.Repositories;
 
 public class AnimalRepository : IAnimalRepository
 {
-     // this is a temporary List of animals I'm using for data untill database is implemented.
-    private readonly List<Animal> _animals = new();
+    // this is a temporary List of animals I'm using for data untill database is implemented.
+    private readonly List<Animal> _animals = new()
+    {
+        new Cat
+        {
+            Id = 1,
+            Name = "Mochi",
+            Age = 2,
+            Breed = "Domestic shorthair",
+            Description = "A gentle, curious cat.",
+            IsAvailable = true,
+            LikesOtherCats = "Yes",
+            HasClaws = true
+        },
+        new Dog
+        {
+            Id = 2,
+            Name = "Biscuit",
+            Age = 4,
+            Breed = "Beagle mix",
+            Description = "A friendly dog who loves walks.",
+            IsAvailable = true,
+            LikesOtherDogs = "Yes",
+            KnowsCommands = true
+        }
+    };
+    private int _nextId = 3;
 
     public async Task<Animal?> GetAnimalByIdAsync(int id)
     {
@@ -20,6 +45,7 @@ public class AnimalRepository : IAnimalRepository
 
     public async Task<Animal> AddAnimalAsync(Animal animal)
     {
+        animal.Id = _nextId++;
         _animals.Add(animal);
         return await Task.FromResult(animal);
     }

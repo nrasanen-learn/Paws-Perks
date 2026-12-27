@@ -5,8 +5,38 @@ using PawsAndPerks.Models.Cafe;
 public class MenuRepository : IMenuRepository
 {
     // this is a temporary List of menu items I'm using for data untill database is implemented.
-    private readonly List<MenuItem> _menuItems = new();
-    private int _nextId = 1;
+    private readonly List<MenuItem> _menuItems = new()
+    {
+        new Beverage
+        {
+            Id = 1,
+            Name = "Fruit Smoothie",
+            Price = 4.50m,
+            Description = "Tropical fruit with milk and vanilla.",
+            ImageUrl = "",
+            Allergens = new() { "Milk" },
+            Ingredients = new() { "Fruit", "Milk", "Vanilla" },
+            Calories = 190,
+            Size = "Medium",
+            IsHot = true,
+            HasCaffine = true,
+            ContainsLactose = true
+        },
+        new FoodItem
+        {
+            Id = 2,
+            Name = "Blueberry Muffin",
+            Price = 3.25m,
+            Description = "A freshly baked muffin.",
+            ImageUrl = "",
+            Allergens = new() { "Wheat", "Eggs" },
+            Ingredients = new() { "Flour", "Blueberries", "Eggs" },
+            Calories = 320,
+            IsVegetarian = true,
+            IsVegan = false
+        }
+    };
+    private int _nextId = 3;
 
     public async Task<MenuItem?> GetMenuItemByIdAsync(int id)
     {
